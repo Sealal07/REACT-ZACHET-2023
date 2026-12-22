@@ -1,26 +1,26 @@
-export type DishStatus = 'idea' | 'cooking' | 'ready';
+export type EventStatus = 'planned' | 'live' | 'done';
 
-export interface Dish {
+export interface FestivalEvent {
   id: number;
   title: string;
-  category: string;
-  servings: number;
-  status: DishStatus;
+  format: string;
+  stage: string;
+  status: EventStatus;
 }
 
-export interface ToastItem {
-  text: string;
-  pairing: string;
+export interface EventConcept {
+  title: string;
+  format: string;
 }
 
-export interface MenuState {
-  dishes: Dish[];
-  toastHistory: ToastItem[];
+export interface FestivalState {
+  events: FestivalEvent[];
+  conceptHistory: EventConcept[];
 }
 
-export type MenuAction =
-  | { type: 'ADD_DISH'; payload: Omit<Dish, 'id' | 'status'> }
+export type FestivalAction =
+  | { type: 'ADD_EVENT'; payload: Omit<FestivalEvent, 'id' | 'status'> }
   | { type: 'TOGGLE_STATUS'; payload: number }
-  | { type: 'DELETE_DISH'; payload: number }
-  | { type: 'ADD_TOAST'; payload: ToastItem }
+  | { type: 'DELETE_EVENT'; payload: number }
+  | { type: 'ADD_CONCEPT'; payload: EventConcept }
   | { type: 'CLEAR_HISTORY' };
